@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,16 +10,21 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <MetaUtils26/FixedString.h>
-#include <MetaUtils26/GetterSetter.h>
-#include <MetaUtils26/TypeList.h>
+module;
 
 #include <algorithm>
 #include <meta>
 #include <string_view>
 #include <vector>
+#include <ranges>
 
-namespace MetaUtils26 {
+export module MetaUtils26:Property;
+
+import :FixedString;
+import :GetterSetter;
+import :TypeList;
+
+export namespace MetaUtils26 {
 
 template <FixedString name>
 struct Property {
@@ -64,16 +68,16 @@ struct SetterOnlyTag : TagBase<name, PropertyInfo> {
 };
 
 template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
-static constexpr auto GetterSetter = GetterSetterTag<name, PropertyInfo>{};
+inline constexpr auto GetterSetter = GetterSetterTag<name, PropertyInfo>{};
 
 template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
-static constexpr auto Getter = GetterTag<name, PropertyInfo>{};
+inline constexpr auto Getter = GetterTag<name, PropertyInfo>{};
 
 template <FixedString name>
-static constexpr auto Setter = SetterTag<name>{};
+inline constexpr auto Setter = SetterTag<name>{};
 
 template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
-static constexpr auto SetterOnly = SetterOnlyTag<name, PropertyInfo>{};
+inline constexpr auto SetterOnly = SetterOnlyTag<name, PropertyInfo>{};
 
 // ------------------------------------------------------------
 // Properties: annotated data members and member functions,

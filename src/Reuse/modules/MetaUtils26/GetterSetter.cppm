@@ -1,4 +1,3 @@
-#pragma once
 /*
  * Copyright © 2026 Frederick Koh
  *
@@ -11,7 +10,7 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-#include <MetaUtils26/MiscTraits.h>
+module;
 
 #include <concepts>
 #include <functional>
@@ -19,7 +18,11 @@
 #include <type_traits>
 #include <utility>
 
-namespace MetaUtils26 {
+export module MetaUtils26:GetterSetter;
+
+import :MiscTraits;
+
+export namespace MetaUtils26 {
 
 template <typename T>
 concept IsMemberObjectPointer = std::is_member_object_pointer_v<T>;
