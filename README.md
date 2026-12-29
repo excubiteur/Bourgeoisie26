@@ -1,6 +1,6 @@
 # Bourgeoisie26
 
-A library for propertied classes: annotate members, then enumerate, read and write them through C++26 reflection.
+A library for the propertied classes: annotate members, then enumerate, read and write them through C++26 reflection.
 
 ## Requirements
 
