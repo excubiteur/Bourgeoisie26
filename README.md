@@ -5,7 +5,7 @@ A library for the propertied classes: annotate members, then enumerate, read and
 ## Requirements
 
 GCC 16.2 (`-freflection`, `import std`), CMake 4.5+, Ninja, Conan 2.
-Needs `metautils26`; the `PropertyInitDemo` example also needs `stringconverter26`. Run `conan create` in those repos first.
+Needs `metautils26`. Run `conan create` in that repo first.
 
 ## Build
 
@@ -34,6 +34,5 @@ target_link_libraries(app PRIVATE Bourgeoisie26::Bourgeoisie26)
 ## Examples
 
 `PropertiesTutorial`: the annotations and `Properties<T>`.
-`PropertyInitDemo`: initialise a propertied object from text.
 
 Extracted from [CppUtils26](https://github.com/excubiteur/CppUtils26). Public domain (Unlicense).

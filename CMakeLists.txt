@@ -41,12 +41,6 @@ if(BOURGEOISIE26_BUILD_EXAMPLES)
     add_executable(PropertiesTutorial examples/PropertiesTutorial.cpp)
     target_link_libraries(PropertiesTutorial PRIVATE Bourgeoisie26::Bourgeoisie26)
     add_test(NAME PropertiesTutorial COMMAND PropertiesTutorial)
-
-    find_package(StringConverter26 0.1 CONFIG REQUIRED)
-    add_executable(PropertyInitDemo examples/PropertyInitDemo.cpp)
-    target_link_libraries(PropertyInitDemo PRIVATE Bourgeoisie26::Bourgeoisie26
-        StringConverter26::StringConverter26)
-    add_test(NAME PropertyInitDemo COMMAND PropertyInitDemo)
 endif()
 
 install(TARGETS Bourgeoisie26 EXPORT Bourgeoisie26Targets

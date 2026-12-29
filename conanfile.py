@@ -24,10 +24,6 @@ class Bourgeoisie26Recipe(ConanFile):
     def requirements(self):
         self.requires("metautils26/0.1.0", transitive_headers=True, transitive_libs=True)
 
-    def build_requirements(self):
-        if not self.conf.get("tools.build:skip_test", default=False, check_type=bool):
-            self.test_requires("stringconverter26/0.1.0")
-
     def layout(self):
         cmake_layout(self)
 
