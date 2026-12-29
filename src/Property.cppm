@@ -10,66 +10,65 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-export module MetaUtils26:Property;
+export module Bourgeoisie26:Property;
 
 import std;
-import :FixedString;
+import MetaUtils26;
 import :GetterSetter;
-import :TypeList;
 
-export namespace MetaUtils26 {
+export namespace Bourgeoisie26 {
 
-template <FixedString name>
+template <MetaUtils26::FixedString name>
 struct Property {
   static constexpr auto Name = name;
 };
 
 struct NullPropertyInfo {};
 
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 struct TagBase {
   using type = Property<name>;
   static constexpr auto propertyInfo = PropertyInfo;
 };
 
 // Data members only
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 struct GetterSetterTag : TagBase<name, PropertyInfo> {
   static constexpr bool gettable = true;
   static constexpr bool settable = true;
 };
 
 // Data members and getters
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 struct GetterTag : TagBase<name, PropertyInfo> {
   static constexpr bool gettable = true;
   static constexpr bool settable = false;
 };
 
-// Setters (paired with getter which holds the PropertyInfd)
-template <FixedString name>
+// Setters (paired with getter which holds the PropertyInfo)
+template <MetaUtils26::FixedString name>
 struct SetterTag {
   using type = Property<name>;
   static constexpr bool gettable = false;
   static constexpr bool settable = true;
 };
 
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 struct SetterOnlyTag : TagBase<name, PropertyInfo> {
   static constexpr bool gettable = false;
   static constexpr bool settable = true;
 };
 
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 inline constexpr auto GetterSetter = GetterSetterTag<name, PropertyInfo>{};
 
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 inline constexpr auto Getter = GetterTag<name, PropertyInfo>{};
 
-template <FixedString name>
+template <MetaUtils26::FixedString name>
 inline constexpr auto Setter = SetterTag<name>{};
 
-template <FixedString name, auto PropertyInfo = NullPropertyInfo{}>
+template <MetaUtils26::FixedString name, auto PropertyInfo = NullPropertyInfo{}>
 inline constexpr auto SetterOnly = SetterOnlyTag<name, PropertyInfo>{};
 
 // ------------------------------------------------------------
@@ -77,17 +76,17 @@ inline constexpr auto SetterOnly = SetterOnlyTag<name, PropertyInfo>{};
 // with getters and setters paired by name
 // ------------------------------------------------------------
 
-template <FixedString name, auto Info, typename DefT>
+template <MetaUtils26::FixedString name, auto Info, typename DefT>
 struct PropertyEntry {
   static constexpr const char* Name = name.data;
   static constexpr auto info = Info;
   using Def = DefT;
 };
 
-}  // namespace MetaUtils26
+}  // namespace Bourgeoisie26
 
 // Not exported: invisible to importers.
-namespace MetaUtils26 {
+namespace Bourgeoisie26 {
 
 namespace Private {
 
@@ -187,16 +186,16 @@ consteval std::meta::info ReflectProperties() {
                           constant_of(substitute(^^infoOf, {primary})), def}));
   }
 
-  return substitute(^^TypeList, entries);
+  return substitute(^^MetaUtils26::TypeList, entries);
 }
 
 }  // namespace Private
 
-}  // namespace MetaUtils26
+}  // namespace Bourgeoisie26
 
-export namespace MetaUtils26 {
+export namespace Bourgeoisie26 {
 
 template <typename T>
 using Properties = typename[:Private::ReflectProperties<T>():];
 
-}  // namespace MetaUtils26
+}  // namespace Bourgeoisie26

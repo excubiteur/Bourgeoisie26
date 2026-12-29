@@ -10,12 +10,12 @@
  * See https://unlicense.org/ for the full license text.
  */
 
-export module MetaUtils26:GetterSetter;
+export module Bourgeoisie26:GetterSetter;
 
 import std;
-import :MiscTraits;
+import MetaUtils26;
 
-export namespace MetaUtils26 {
+export namespace Bourgeoisie26 {
 
 template <typename T>
 concept IsMemberObjectPointer = std::is_member_object_pointer_v<T>;
@@ -31,7 +31,7 @@ struct NullSetter {};
 
 template <typename P>
 inline constexpr std::meta::info reflectedMemberType =
-    ^^typename MemberPointerTraits<P>::member_type;
+    ^^typename MetaUtils26::MemberPointerTraits<P>::member_type;
 
 // The value type a property holds: the member's type, a getter's return type,
 // or a setter's sole parameter type.
@@ -96,4 +96,4 @@ class PropDef {
   }
 };
 
-}  // namespace MetaUtils26
+}  // namespace Bourgeoisie26

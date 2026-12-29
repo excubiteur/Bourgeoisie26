@@ -1,20 +1,20 @@
-// Initialise a propertied object from text: StringConverter26 + MetaUtils26/Property.h
+// Initialise a propertied object from text: StringConverter26 + Bourgeoisie26
 //
 //   name = value; name = value; ...
 //
-// Property.h says which properties exist and how to get and set them.
+// Bourgeoisie26 says which properties exist and how to get and set them.
 // StringConverter26 turns each value's text into the property's C++ type.
 // Nothing is registered twice: there is no name table and no per-class parser.
 
 import std;
 import StringConverter26;
-import MetaUtils26;
+import Bourgeoisie26;
 
 namespace sc = StringConverter26;
-using MetaUtils26::Getter;
-using MetaUtils26::GetterSetter;
-using MetaUtils26::Setter;
-using MetaUtils26::SetterOnly;
+using Bourgeoisie26::Getter;
+using Bourgeoisie26::GetterSetter;
+using Bourgeoisie26::Setter;
+using Bourgeoisie26::SetterOnly;
 
 // ===========================================================================
 // 1. Value types: plain C++, no registration
@@ -243,7 +243,7 @@ template <typename T, typename F>
 bool withProperty(std::string_view name, F&& f)
 {
 	bool found = false;
-	MetaUtils26::Properties<T>::DoForEach([&]<typename P>(P property) {
+	Bourgeoisie26::Properties<T>::DoForEach([&]<typename P>(P property) {
 		if (! found && name == P::Name)
 		{
 			found = true;
@@ -336,7 +336,7 @@ template <typename T>
 std::string save(const T& object)
 {
 	std::string out;
-	MetaUtils26::Properties<T>::DoForEach([&]<typename P>(P) {
+	Bourgeoisie26::Properties<T>::DoForEach([&]<typename P>(P) {
 		using Def = typename P::Def;
 		if constexpr (Def::readable && Def::writable)
 			out += std::format("{} = {};\n", P::Name, sc::toString(Def::get(object)));
@@ -348,7 +348,7 @@ std::string save(const T& object)
 template <typename T>
 void describe()
 {
-	MetaUtils26::Properties<T>::DoForEach([]<typename P>(P) {
+	Bourgeoisie26::Properties<T>::DoForEach([]<typename P>(P) {
 		using Def = typename P::Def;
 		std::print("  {:8} {}{}  {}", P::Name, Def::readable ? 'r' : '-', Def::writable ? 'w' : '-',
 			sc::typeName<typename Def::type>);
