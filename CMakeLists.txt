@@ -19,6 +19,7 @@ endif()
 add_compile_options(-freflection)
 
 option(BOURGEOISIE26_BUILD_EXAMPLES "Build the examples" ${PROJECT_IS_TOP_LEVEL})
+option(BOURGEOISIE26_BUILD_TESTS "Build the unit tests (fetches Boost.UT)" ${PROJECT_IS_TOP_LEVEL})
 include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 
@@ -41,6 +42,11 @@ if(BOURGEOISIE26_BUILD_EXAMPLES)
     add_executable(PropertiesTutorial examples/PropertiesTutorial.cpp)
     target_link_libraries(PropertiesTutorial PRIVATE Bourgeoisie26::Bourgeoisie26)
     add_test(NAME PropertiesTutorial COMMAND PropertiesTutorial)
+endif()
+
+if(BOURGEOISIE26_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
 endif()
 
 install(TARGETS Bourgeoisie26 EXPORT Bourgeoisie26Targets
